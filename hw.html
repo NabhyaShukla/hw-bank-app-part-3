@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank App</title>
+    <style>
+        button {
+            background: linear-gradient(90deg, black, rgb(78, 13, 18));
+            color: white;
+            padding: 16px 28px;
+            font-weight: bolder;
+            font-family: monospace;
+            margin-left: 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        #debit { margin-left: 150px; }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh; 
+            margin: 0;
+            font-family: monospace;
+        }
+
+        .error { color: red; display: block; margin-top: 10px; }
+        #balance { color: green; }
+    </style>
+</head>
+<body>
+    <form>
+        <div id="input-label">
+            <label for="money">Enter Your Debit/Credit Amount -- </label>
+            <input type="number" name="money" id="money">
+        </div>
+        
+        <br><hr>
+
+        <div>
+            <h3 id="balanceDisplay">Current Balance :- $<span id="balance">0</span></h3>
+        </div>
+        
+        <div class="container-fluid">
+            <button onclick="handleTransaction(event, 'credit')" id="credit" type="button">Credit</button>
+            <button onclick="handleTransaction(event, 'debit')" id="debit" type="button">Debit</button>
+            <br>
+            <span id="errorMessage" class="error"></span>
+        </div>
+    </form>
+
+    <script>
+        
+        let currentBalance = 0;
+
+        function handleTransaction(event, type) {
+            event.preventDefault();
+            
+            let amountInput = document.getElementById("money");
+            let amount = parseFloat(amountInput.value);
+            let errorSpan = document.getElementById("errorMessage");
+            let balanceSpan = document.getElementById("balance");
+
+            errorSpan.textContent = "";
+
+            
+            if (isNaN(amount) || amount <= 0) {
+                errorSpan.textContent = "Error: Please enter a valid amount.";
+                return;
+            }
+
+            if (type === 'credit') {
+                currentBalance += amount;
+                alert("Credit successful: $" + amount);
+            } else if (type === 'debit') {
+                if (amount > currentBalance) {
+                    errorSpan.textContent = "Error: Insufficient funds!";
+                    return;
+                }
+                currentBalance -= amount;
+                alert("Debit successful: $" + amount);
+            }
+
+            
+            balanceSpan.textContent = currentBalance.toFixed(2);
+            amountInput.value = ""; // Clear input
+        }
+    </script>
+</body>
+</html>
